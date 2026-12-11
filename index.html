@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn job vocabulary with spoken English, simple examples and spelling practice.">
+<title>Job English | Vocabulary & Dictation</title>
+<link rel="stylesheet" href="style.css">
+<script src="vocabulary.js" defer></script>
+<script src="audio.js" defer></script>
+<script src="app.js?v=3" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">Aa</span> Job English</div>
+    <nav aria-label="Activities">
+      <a href="#learn" data-page="learn">Vocabulary</a>
+      <a href="#dictation" data-page="dictation">Dictation</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="learn">
+    <div class="hero">
+      <div>
+        <h1>English for work</h1>
+        <p>Tap a word to hear it. Read the example to see how it is used.</p>
+        <a class="button primary" href="#dictation">Practise spelling</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div>“</div><span>Aa</span></div>
+    </div>
+    <div class="toolbar">
+      <div><h2>Words and phrases</h2><p id="count" class="muted" role="status"></p></div>
+      <label class="search-label" for="search">Search vocabulary<input type="search" id="search" placeholder="e.g. interview"></label>
+    </div>
+    <div id="cards" class="cards"></div>
+    <p id="no-results" hidden>No words match your search. Try a different word.</p>
+  </section>
+  <section id="dictation" hidden>
+    <div class="hero quiz-hero">
+      <div>
+        <h1>Spelling dictation</h1>
+        <p>Listen to each word or phrase, type what you hear, and check your spelling.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div>“</div><span>✎</span></div>
+    </div>
+    <div class="quiz-card">
+      <form id="setup">
+        <h2>Choose your practice</h2>
+        <div class="filters">
+          <label for="quiz-topic">Topic<select id="quiz-topic"></select></label>
+          <label for="length">Round length<select id="length"></select></label>
+        </div>
+        <button class="primary" type="submit">Start dictation</button>
+      </form>
+      <div id="round" hidden>
+        <div class="round-top">
+          <h2 id="question" tabindex="-1"></h2>
+          <button id="quit" class="plain" type="button">End round</button>
+        </div>
+        <progress id="progress" aria-label="Questions completed"></progress>
+        <div class="actions">
+          <button id="listen" class="primary" type="button">Listen</button>
+          <button id="slow" type="button">Listen even slower</button>
+        </div>
+        <form id="answer-form">
+          <label for="answer">Your spelling</label>
+          <input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Type what you hear">
+          <div class="actions">
+            <button id="check" class="primary" type="submit">Check spelling</button>
+            <button id="skip" type="button">Skip</button>
+            <button id="next" class="primary" type="button" hidden>Next question</button>
+          </div>
+        </form>
+        <p id="feedback" role="status" aria-atomic="true" class="feedback"></p>
+      </div>
+      <div id="results" hidden>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p id="result-note"></p>
+        <ul id="review"></ul>
+        <div class="actions">
+          <button id="retry" class="primary" type="button">Practise missed words</button>
+          <button id="new-round" type="button">New round</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="audio-status" class="toast" role="status" hidden></div>
+<footer class="wrap">
+  Job English <span aria-hidden="true">·</span> British English pronunciation
+  <small>Audio generated with the <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/cori/medium/MODEL_CARD">Piper Cori voice</a>, based on NVIDIA’s Hi-Fi TTS dataset (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</small>
+</footer>
+</body>
+</html>
